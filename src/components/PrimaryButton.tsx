@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
-import { ButtonHTMLAttributes } from "react";
+import { motion, HTMLMotionProps } from "framer-motion";
+import { ReactNode } from "react";
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
-  children: React.ReactNode;
+type Props = HTMLMotionProps<"button"> & {
+  children: ReactNode;
 };
 
 export default function PrimaryButton({ children, ...props }: Props) {
