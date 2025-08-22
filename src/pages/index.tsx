@@ -1,115 +1,166 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
+import { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// People + quotes
+const PEOPLE = [
+  {
+    name: "Matyi",
+    avatar: "/matyi.png",
+    quotes: [
+      "köztünk szólva",
+      "személytelen lett a csoport",
+      "megkomolyodtam",
+      "konzervatívan",
+      "kérdezz valamit",
+      "mondj egy témát",
+      "ez már nem az a kor",
+      "24 évesen nem fogok lányok után rohangálni",
+      "Rozi nem áll készen egy kapcsolatra",
+      'tipikus magyar cég, ilyen "igenis uram"',
+      "kár volt neki említeni a hb-t",
+      "szombat munkanap",
+      "Lisoczki meg a társasága elég furák",
+      "Bruno hazamegy a 0:50-essel",
+      "fenn kell tartani a jó szaktársi viszonyt",
+      "Lasocki",
+      "Kicsoda? Milyen Hanna?",
+    ],
+  },
+  {
+    name: "Barna",
+    avatar: "/barna.png",
+    quotes: [
+      "Ottó barátom",
+      "beköltözöm a BlackRocktól 5 percre",
+      "Idén nyáron megtanulok Angularozni",
+      "Azt még megeszed?",
+    ],
+  },
+  {
+    name: "Markó",
+    avatar: "/marko.png",
+    quotes: ["Uhh, seggel nem jó hugyozni", "Bugatti kispöfögő"],
+  },
+  {
+    name: "Krisi",
+    avatar: "/krisi.png",
+    quotes: [
+      "Andiamo Ragazzi Vaffankulo",
+      "BMW X6-os",
+      "Levilloglak, Suzuki",
+      "Rá kell menni boxosba",
+    ],
+  },
+  {
+    name: "Horvi",
+    avatar: "/horvi.png",
+    quotes: ["Kádam, ne idegelj!", "Tudod, hogy megy ez!"],
+  },
+];
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+function mulberry32(seed: number) {
+  let t = seed + 0x6d2b79f5;
+  return function () {
+    t |= 0;
+    t = (t + 0x6d2b79f5) | 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function dateSeed(d = new Date()) {
+  const y = d.getFullYear();
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  return y * 10000 + m * 100 + day;
+}
+
+function pickDailyRandom<T>(items: T[]): T {
+  const rng = mulberry32(dateSeed());
+  const idx = Math.floor(rng() * items.length);
+  return items[idx];
+}
+
+const QUOTE_POOL = PEOPLE.flatMap((p) =>
+  p.quotes.map((q) => ({ person: p, quote: q }))
+);
 
 export default function Home() {
+  const [todayPick, setTodayPick] = useState<any>(null);
+  const todayKey = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("napi-komikum-" + todayKey);
+    if (saved) {
+      setTodayPick(JSON.parse(saved));
+    }
+  }, [todayKey]);
+
+  const reveal = () => {
+    const pick = pickDailyRandom(QUOTE_POOL);
+    setTodayPick(pick);
+    localStorage.setItem("napi-komikum-" + todayKey, JSON.stringify(pick));
+  };
+
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/pages/index.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <header className="text-center mb-6">
+          <motion.h1
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="text-3xl sm:text-4xl font-extrabold tracking-tight"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+            Napi <span className="text-emerald-400">Komikum</span>
+          </motion.h1>
+          <p className="text-slate-300 mt-2 text-sm">
+            Egy véletlenszerű mondat a baráti körből minden napra.
+          </p>
+        </header>
+
+        <motion.button
+          onClick={reveal}
+          whileTap={{ scale: 0.98 }}
+          className="w-full py-4 px-6 rounded-2xl font-semibold bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-lg shadow-emerald-900/30 hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          Mutasd a napi Komikumot!
+        </motion.button>
+
+        <AnimatePresence mode="wait">
+          {todayPick && (
+            <motion.div
+              key={todayPick.quote}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35 }}
+              className="mt-6 bg-white/5 backdrop-blur rounded-3xl p-5 border border-white/10 shadow-xl"
+            >
+              <div className="flex items-center gap-4">
+                <img
+                  src={todayPick.person.avatar}
+                  alt={todayPick.person.name}
+                  className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/20"
+                />
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-slate-300">
+                    Mai komikum
+                  </div>
+                  <div className="text-lg sm:text-xl font-bold">
+                    {todayPick.person.name}
+                  </div>
+                </div>
+              </div>
+
+              <blockquote className="mt-5 text-xl sm:text-2xl leading-snug font-semibold text-slate-100">
+                “{todayPick.quote}”
+              </blockquote>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
