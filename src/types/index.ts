@@ -19,3 +19,5 @@ export type QuoteItem = {
   person: Person;
   quote: Quote;
 };
+
+export type Phase = "intro" | "burst" | "done";

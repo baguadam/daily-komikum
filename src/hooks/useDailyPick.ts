@@ -8,6 +8,8 @@ export function buildQuotePool(people: Person[]): QuoteItem[] {
 
 export function useDailyPick(pool: QuoteItem[]) {
   const [todayPick, setTodayPick] = useState<QuoteItem | null>(null);
+  const [pending, setPending] = useState<QuoteItem | null>(null);
+  const [isRevealing, setIsRevealing] = useState(false);
   const todayKey = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   // load stored pick so it stays the same for the day on this device
@@ -16,11 +18,28 @@ export function useDailyPick(pool: QuoteItem[]) {
     if (saved) setTodayPick(JSON.parse(saved));
   }, [todayKey]);
 
-  const reveal = () => {
+  const startReveal = () => {
     const pick = pickDailyRandom(pool);
-    setTodayPick(pick);
-    localStorage.setItem("napi-komikum-" + todayKey, JSON.stringify(pick));
+    setPending(pick);
+    setIsRevealing(true);
   };
 
-  return { todayPick, todayKey, reveal };
+  const finishReveal = () => {
+    if (!pending) return;
+    setTimeout(() => {
+      setTodayPick(pending);
+      localStorage.setItem("napi-komikum-" + todayKey, JSON.stringify(pending));
+      setIsRevealing(false);
+      setPending(null);
+    }, 500);
+  };
+
+  return {
+    todayPick,
+    todayKey,
+    startReveal,
+    finishReveal,
+    isRevealing,
+    pending,
+  };
 }

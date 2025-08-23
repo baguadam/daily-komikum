@@ -16,13 +16,13 @@ export default function QuoteCard({ item, todayKey }: Props) {
 
   return (
     <motion.div
-      key={quote.text}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.35 }}
+      key={item.quote.text}
+      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -20, scale: 0.9 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
       className={`mt-6 rounded-3xl p-5 border backdrop-blur shadow-xl ${
-        categoryStyles[quote.category]
+        categoryStyles[item.quote.category]
       }`}
     >
       <div className="flex items-center gap-4">
