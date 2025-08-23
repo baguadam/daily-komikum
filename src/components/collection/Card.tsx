@@ -1,6 +1,5 @@
 import { QuoteItem } from "@/types";
 import { categoryStyles } from "@/utils/styling";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 type Props = {
@@ -10,12 +9,8 @@ type Props = {
 
 export default function Card({ card, unlocked }: Props) {
   return (
-    <motion.div
-      key={card.id}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className={`rounded-2xl p-4 border backdrop-blur shadow-md ${
+    <div
+      className={`rounded-2xl p-4 border shadow-md ${
         categoryStyles[card.quote.category]
       }`}
     >
@@ -27,6 +22,7 @@ export default function Card({ card, unlocked }: Props) {
               alt={card.person.name}
               width={48}
               height={48}
+              loading="lazy"
               className="h-12 w-12 rounded-xl object-cover ring-2 ring-white/20"
             />
             <div>
@@ -46,6 +42,6 @@ export default function Card({ card, unlocked }: Props) {
           <span className="text-xs">Rejtett</span>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
