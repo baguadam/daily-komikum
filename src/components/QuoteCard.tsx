@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import type { QuoteItem } from "@/types";
-import { categoryBadges, categoryStyles } from "@/utils/styling";
+import { categoryStyles } from "@/utils/styling";
+import CategoryBadge from "./CategoryBadge";
+import Image from "next/image";
 
 type Props = {
   item: QuoteItem;
@@ -24,9 +26,11 @@ export default function QuoteCard({ item, todayKey }: Props) {
       }`}
     >
       <div className="flex items-center gap-4">
-        <img
+        <Image
           src={person.avatar}
           alt={person.name}
+          width={64}
+          height={64}
           className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/20"
         />
         <div>
@@ -41,16 +45,7 @@ export default function QuoteCard({ item, todayKey }: Props) {
         “{quote.text}”
       </blockquote>
 
-      <div className="mt-4 flex items-center gap-2 text-xs">
-        <span
-          className={`inline-flex items-center rounded-full border px-2 py-1 ${
-            categoryBadges[quote.category]
-          }`}
-        >
-          {quote.category}
-        </span>
-        {todayKey && <span className="text-slate-400">Dátum: {todayKey}</span>}
-      </div>
+      <CategoryBadge category={quote.category} todayKey={todayKey} />
     </motion.div>
   );
 }
