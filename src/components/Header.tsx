@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function Header() {
   return (
@@ -11,8 +12,15 @@ export default function Header() {
       >
         Napi <span className="text-emerald-400">Komikum</span>
       </motion.h1>
+
       <p className="text-slate-300 mt-2 text-sm">
-        Egy véletlenszerű mondat a baráti körből minden napra.
+        Egy véletlenszerű mondat a baráti körből minden napra.{" "}
+        <Link
+          href="/collection"
+          className="text-emerald-400 hover:underline font-medium"
+        >
+          Gyűjtemény →
+        </Link>
       </p>
     </header>
   );
