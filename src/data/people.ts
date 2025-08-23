@@ -77,6 +77,18 @@ export const PEOPLE: Person[] = [
         text: "Mehetne már egy Bagu HB, ahol ott van a Csere is!",
         category: Category.Legendary,
       },
+      {
+        text: "Megindult, mint a tolófájás",
+        category: Category.Common,
+      },
+      {
+        text: "Bagu, te Orosz Lion!",
+        category: Category.Rare,
+      },
+      {
+        text: "Belefütyülök a segglyukadba!",
+        category: Category.Rare,
+      },
     ],
   },
   {
