@@ -1,8 +1,8 @@
-import { Category } from "@/types";
+import { Category, Person } from "@/types";
 import { loadCollection, saveCollection } from "./storage";
 
 export function pickDailyCard<
-  T extends { id: string; person: any; quote: { category: Category } }
+  T extends { id: string; person: Person; quote: { category: Category } }
 >(
   items: T[],
   weights: Record<Category, number> = {
