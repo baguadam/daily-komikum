@@ -16,6 +16,7 @@ export type Person = {
 };
 
 export type QuoteItem = {
+  id: string;
   person: Person;
   quote: Quote;
 };

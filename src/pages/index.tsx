@@ -12,17 +12,17 @@ export default function Home() {
   const {
     todayPick,
     todayKey,
-    startReveal,
-    finishReveal,
     isRevealing,
     pending,
+    startReveal,
+    finishReveal,
   } = useDailyPick(QUOTE_POOL);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <Header />
-        <PrimaryButton onClick={startReveal}>
+        <PrimaryButton onClick={startReveal} disabled={false}>
           Mutasd a napi Komikumot!
         </PrimaryButton>
 
