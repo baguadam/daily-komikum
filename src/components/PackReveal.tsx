@@ -93,8 +93,8 @@ export default function PackReveal({ category, onComplete }: Props) {
                   animate={{ x: "120%" }}
                   transition={{
                     duration: 1.1,
-                    repeat: phase === "done" ? 0 : Infinity,
-                    repeatDelay: phase === "done" ? 0 : 0.2,
+                    repeat: Infinity,
+                    repeatDelay: 0.2,
                   }}
                 />
                 {/* Inner dark frame to mimic a sealed pack */}
