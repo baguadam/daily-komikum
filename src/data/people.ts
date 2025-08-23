@@ -211,7 +211,7 @@ export const PEOPLE: Person[] = [
       },
       {
         text: "Úgyis a föld alatt fogunk mindketten megrohadni",
-        category: Category.Legendary,
+        category: Category.Common,
       },
     ],
   },

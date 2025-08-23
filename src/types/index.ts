@@ -14,3 +14,8 @@ export type Person = {
   avatar: string; // path under /public
   quotes: Quote[];
 };
+
+export type QuoteItem = {
+  person: Person;
+  quote: Quote;
+};
