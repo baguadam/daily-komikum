@@ -1,4 +1,4 @@
-const COLLECTION_KEY = "napi-komikum-collection";
+const COLLECTION_KEY = "daily-komikum-collection";
 
 export function loadCollection(): string[] {
   if (typeof window === "undefined") return [];

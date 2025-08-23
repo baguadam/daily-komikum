@@ -22,7 +22,7 @@ export function useDailyPick(pool: QuoteItem[]) {
 
   // Load today's pick if it already exists in localStorage
   useEffect(() => {
-    const saved = localStorage.getItem("napi-komikum-" + todayKey);
+    const saved = localStorage.getItem("daily-komikum-" + todayKey);
     if (saved) setTodayPick(JSON.parse(saved));
   }, [todayKey]);
 
@@ -38,7 +38,10 @@ export function useDailyPick(pool: QuoteItem[]) {
     // little delay so animation fades before showing card
     setTimeout(() => {
       setTodayPick(pending);
-      localStorage.setItem("napi-komikum-" + todayKey, JSON.stringify(pending));
+      localStorage.setItem(
+        "daily-komikum-" + todayKey,
+        JSON.stringify(pending)
+      );
       setIsRevealing(false);
       setPending(null);
     }, 300);
